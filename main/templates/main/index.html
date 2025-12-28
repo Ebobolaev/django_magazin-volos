@@ -1,0 +1,81 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+
+    {% block css %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static "static_volos/css/glavncss.css" %}">
+    {% endblock css %}
+
+    {% block glav_baner %}
+        <!-- Главный баннер -->
+        <section class="hero-section">
+            <div class="container text-center">
+                <h1 class="hero-title fw-bold mb-4">Эксперты по наращиванию волос</h1>
+                <p class="lead fs-3 mb-4" style="max-width: 800px; margin: 0 auto;">Идеальная густота, длина и объем всего за несколько часов</p>
+                <p class="fs-5 mb-5">Натуральные волосы премиум-качества от ведущих мировых поставщиков</p>
+                <a href="#consultation" class="btn btn-primary btn-lg px-5 py-3 fw-bold">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section class="about-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                            alt="Салон Galeo Hair" class="img-fluid about-image">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="mb-4">Салон наращивания волос "Galeo"</h2>
+                        <p class="lead mb-4">Мы создаем идеальные образы с 2018 года. Более 1000 довольных клиентов доверили нам свою красоту.</p>
+                        <p>Наша команда сертифицированных мастеров специализируется исключительно на наращивании волос. Мы используем только натуральные волосы высшего качества и современные технологии крепления.</p>
+                        <p>Каждая процедура подбирается индивидуально с учетом особенностей ваших волос, образа жизни и желаемого результата.</p>
+                        <p>Мы гарантируем естественный вид, комфортное ношение и профессиональный уход за наращенными волосами.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Методы наращивания -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="section-title">Методы наращивания</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="method-card">
+                            <h4 class="mb-3" style="color: var(--primary-color);">Капсульное (горячее)</h4>
+                            <p>Самый популярный метод с использованием кератиновых капсул. Идеально для долгосрочного ношения (3-4 месяца). Быстрое выполнение, максимально естественный вид.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-light text-dark me-2">Долговечность</span>
+                                <span class="badge bg-light text-dark me-2">Естественность</span>
+                                <span class="badge bg-light text-dark">Быстро</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="method-card">
+                            <h4 class="mb-3" style="color: var(--primary-color);">Ленточное (холодное)</h4>
+                            <p>Бережный метод без термического воздействия. Подходит для чувствительной кожи головы и поврежденных волос. Легкая коррекция и снятие.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-light text-dark me-2">Бережно</span>
+                                <span class="badge bg-light text-dark me-2">Коррекция</span>
+                                <span class="badge bg-light text-dark">Комфорт</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="method-card">
+                            <h4 class="mb-3" style="color: var(--primary-color);">Микрокапсульное</h4>
+                            <p>Современный метод с микроскопическими капсулами. Невесомое крепление, невидимое даже для самых тонких волос. Максимальный комфорт и натуральность.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-light text-dark me-2">Невесомость</span>
+                                <span class="badge bg-light text-dark me-2">Невидимость</span>
+                                <span class="badge bg-light text-dark">Комфорт</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {% endblock glav_baner %}
