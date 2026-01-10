@@ -199,3 +199,341 @@ body {
     height: 100%;
     border: none;
 }
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 80px auto 40px;
+    padding: 0;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px; /* Увеличили для двух колонок */
+    position: relative;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок */
+.modal-header {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin: 0;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+/* Основной контент с двумя колонками */
+.modal-body {
+    padding: 0;
+    flex-grow: 1;
+    overflow: auto;
+}
+
+.modal-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 400px;
+}
+
+/* Левая колонка - Фото */
+.modal-image-column {
+    padding: 25px;
+    border-right: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.image-container:hover {
+    transform: scale(1.02);
+}
+
+.product-full-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.image-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px;
+    text-align: center;
+    border-radius: 0 0 8px 8px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.image-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.zoom-hint {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Правая колонка - Детали */
+.modal-details-column {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Список деталей */
+.details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px 0;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #666;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+/* Наличие товара */
+/* .availability {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.availability.in-stock {
+    background-color: #f0f9f0;
+    border: 1px solid #c5e8c5;
+    color: #2d6a2d;
+}
+
+.availability.out-of-stock {
+    background-color: #fff0f0;
+    border: 1px solid #ffcccc;
+    color: #cc3333;
+}
+
+.stock-icon {
+    margin-right: 12px;
+    font-size: 18px;
+}
+
+.stock-text {
+    font-weight: 500;
+} */
+
+/* Категория */
+.category-section {
+    padding-top: 20px;
+    border-top: 2px dashed #e0e0e0;
+    margin-top: 20px;
+}
+
+.category-label {
+    color: #666;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.category-name {
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Крестик закрытия */
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: 300;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+    line-height: 1;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+/* Блокировка фоновой страницы */
+body.modal-open {
+    overflow: hidden;
+    pointer-events: none; /* Отключаем взаимодействие с элементами страницы */
+}
+
+body.modal-open .modal {
+    pointer-events: auto; /* Включаем взаимодействие только с модальным окном */
+}
+
+/* Затемнение фона */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
+}
+
+/* Затемнение фона для увеличенного фото */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 999;
+    display: none;
+}
+
+
+
+/* Адаптивность - Мобильные устройства */
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 120px auto 20px; /* Меньше отступ сверху на мобильных */
+        max-width: 95%;
+        max-height: calc(100vh - 90px); /* Уменьшаем высоту окна */
+    }
+    
+    .modal-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        min-height: auto;
+    }
+    
+    .modal-image-column {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding: 20px;
+        max-height: none; /* Ограничиваем высоту фото на мобильных */
+    }
+    
+    .product-full-image {
+        max-height: none;
+    }
+    
+    .modal-details-column {
+        padding: 20px;
+        max-height: none;
+        overflow-y: visible;
+    }
+    
+    .zoom-close {
+        top: 10px;
+        right: 10px;
+        font-size: 30px;
+        width: 35px;
+        height: 35px;
+        background: rgba(0, 0, 0, 0.7);
+    }
+    
+    /* Для очень маленьких экранов */
+    @media (max-height: 600px) {
+        .modal-content {
+            margin: 60px auto 15px;
+            max-height: calc(100vh - 75px);
+        }
+        
+        .modal-image-column {
+            max-height: none;
+            padding: 15px;
+        }
+        
+        .product-full-image {
+            max-height: none;
+        }
+        
+        .modal-details-column {
+            padding: 15px;
+        }
+        
+        .modal-header {
+            padding: 15px;
+            font-size: 1.3rem;
+        }
+    }
+}
+
+/* Для высоких экранов (компьютеры) */
+@media (min-width: 769px) and (min-height: 800px) {
+    .modal-content {
+        margin: 100px auto 50px; /* Больше отступ для больших экранов */
+        max-height: calc(100vh - 150px);
+    }
+    
+    .product-full-image {
+        max-height: 400px;
+    }
+}
+
+/* Для предотвращения прокрутки фона при открытом модальном окне */
+body.modal-open {
+    overflow: hidden;
+}

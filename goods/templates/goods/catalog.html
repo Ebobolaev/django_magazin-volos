@@ -1,0 +1,190 @@
+{% extends "main/base.html" %}
+{% load static %}
+    {% block title %}
+        <title>Каталог волос - Салон наращивания "Galeo"</title>
+    {% endblock title %}
+
+    {% block css %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static "static_volos/css/catalogcss.css" %}">
+    {% endblock css %}
+
+    {% block glav_baner %}
+    <section class="hero-catalog">
+        <div class="container">
+            <div class="catalog-header">
+                <h1 class="section-title">Каталог волос для наращивания</h1>
+                <p class="catalog-subtitle">100% натуральные волосы премиум-качества. Детские срезы, европейские и азиатские волосы от проверенных поставщиков.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="filter-section">
+                        <h3 class="filter-title">Фильтр товаров</h3>
+                        
+                        <form method="get" action="" id="filter-form">
+                            <div class="filter-group">
+                                <label>Тип волос</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="category" value="" id="categoryAll"
+                                        {% if not selected_category_id %}checked{% endif %}>
+                                    <label class="form-check-label" for="categoryAll">Все типы</label>
+                                </div>
+                                {% for category in categories %}
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="category" value="{{ category.id }}" 
+                                            id="category{{ category.id }}"
+                                            {% if selected_category_id == category.id|stringformat:"i" %}checked{% endif %}>
+                                        <label class="form-check-label" for="category{{ category.id }}">{{ category.name }}</label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="filter-group">
+                                <label>Длина волос</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="length" value="50-60" id="length50" 
+                                        {% if selected_length == '50-60' %}checked{% endif %}>
+                                    <label class="form-check-label" for="length50">50-60 см</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="length" value="60-70" id="length60"
+                                        {% if selected_length == '60-70' %}checked{% endif %}>
+                                    <label class="form-check-label" for="length60">60-70 см</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="length" value="70-80" id="length70"
+                                        {% if selected_length == '70-80' %}checked{% endif %}>
+                                    <label class="form-check-label" for="length70">70-80 см</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="length" value="80+" id="length80"
+                                        {% if selected_length == '80+' %}checked{% endif %}>
+                                    <label class="form-check-label" for="length80">80+ см</label>
+                                </div>
+                            </div>
+                            
+                            {% if slug_url %}
+                            <input type="hidden" name="category_slug" value="{{ slug_url }}">
+                            {% endif %}
+                            
+                            <button type="submit" name="apply_filters" class="btn btn-primary w-100 mt-3">Применить фильтры</button>
+                            <a href="{% if slug_url %}{% url 'catalog:category' slug_url %}{% else %}{% url 'catalog:index' %}{% endif %}" 
+                            class="btn btn-outline-secondary w-100 mt-2">Сбросить фильтры</a>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-9">
+                    <div class="row">
+                        {% for product in current_page %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="product-card">
+                                    <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                                    <div class="product-info">
+                                        <h3 class="product-title">{{ product.name }}</h3>
+                                        <div class="product-code">{{ product.formatted_id }}</div>
+                                        <div class="product-description">{{ product.description|truncatechars:100 }}</div>
+                                        <span class="price">{{ product.price }} ₽</span>
+                                        <div class="btn-details"
+                                            data-product-id="{{ product.id }}"
+                                            data-product-name="{{ product.name }}"
+                                            data-color="{{ product.color }}"
+                                            data-length="{{ product.long }}"
+                                            data-weight="{{ product.weight }}"
+                                            data-category="{{ product.category.name }}"
+                                            data-image-url="{{ product.image }}">
+                                            Подробнее
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                    <nav aria-label="Навигация по страницам" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item {% if not current_page.has_previous %}disabled{% endif %}">
+                                <a class="page-link" 
+                                href="?{% if selected_length %}length={{ selected_length }}&{% endif %}page={% if current_page.has_previous %}{{ current_page.previous_page_number }}{% else %}1{% endif %}">
+                                    Предыдущая
+                                </a>
+                            </li>
+
+                            {% for page in current_page.paginator.page_range %}
+                                {% if page >= current_page.number|add:-2 and page <= current_page.number|add:2 %}
+                                    <li class="page-item {% if current_page.number == page %}active{% endif %}">
+                                        <a class="page-link" 
+                                        href="?{% if selected_length %}length={{ selected_length }}&{% endif %}page={{ page }}">
+                                            {{ page }}
+                                        </a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+
+                            <li class="page-item {% if not current_page.has_next %}disabled{% endif %}">
+                                <a class="page-link" 
+                                href="?{% if selected_length %}length={{ selected_length }}&{% endif %}page={% if current_page.has_next %}{{ current_page.next_page_number }}{% else %}1{% endif %}">
+                                    Следующая
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="productModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-header">ДЕТАЛИ</h2>
+            
+            <div class="modal-body">
+                <div class="modal-layout">
+                    <div class="modal-image-column">
+                        <div class="image-container">
+                            <img id="modal-product-image" src="" alt="Фото товара" class="product-full-image">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-details-column">
+                        <ul class="details-list">
+                            <li class="detail-item">
+                                <span class="detail-label">Цвет</span>
+                                <span class="detail-value" id="modal-color">—</span>
+                            </li>
+                            <li class="detail-item">
+                                <span class="detail-label">Длина точная</span>
+                                <span class="detail-value" id="modal-length">—</span>
+                            </li>
+                            <li class="detail-item">
+                                <span class="detail-label">Вес точный</span>
+                                <span class="detail-value" id="modal-weight">—</span>
+                            </li>
+                            <li class="detail-item">
+                                <span class="detail-label">Наличие</span>
+                                <span class="detail-value" id="modal-is_available">—</span>
+                            </li>
+
+                        </ul>
+                        
+                        <div class="availability" id="modal-availability">
+                        </div>
+                        
+                        <div class="category-section">
+                            <span class="category-label">Категория:</span>
+                            <span class="category-name" id="modal-category">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% endblock  %}
+
+    
