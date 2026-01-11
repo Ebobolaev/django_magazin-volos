@@ -24,6 +24,9 @@ class Products(models.Model):
     weight = models.TextField(blank=True, null=True, verbose_name='Весы')
     is_available = models.BooleanField(default=True, verbose_name='Есть в наличии?')
 
+    def get_availability_text(self):
+        return "Есть в наличии" if self.is_available else "Нет в наличии"
+
     def formatted_id(self):
         return f"id - {self.id:05d}" 
 
@@ -34,6 +37,9 @@ class Products(models.Model):
 
     def __str__(self):
         return self.name
+
+
+
 
 
     

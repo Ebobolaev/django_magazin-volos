@@ -83,7 +83,7 @@
                         {% for product in current_page %}
                             <div class="col-md-6 col-lg-4">
                                 <div class="product-card">
-                                    <img src="{{ product.image }}" alt="{{ product.name }}" class="product-image">
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
                                     <div class="product-info">
                                         <h3 class="product-title">{{ product.name }}</h3>
                                         <div class="product-code">{{ product.formatted_id }}</div>
@@ -96,7 +96,9 @@
                                             data-length="{{ product.long }}"
                                             data-weight="{{ product.weight }}"
                                             data-category="{{ product.category.name }}"
-                                            data-image-url="{{ product.image }}">
+                                            data-is-available="{{ product.is_available }}"
+                                            data-image-url="{{ product.image.url }}">
+                                            
                                             Подробнее
                                         </div>
                                     </div>
@@ -169,9 +171,8 @@
                                 <span class="detail-label">Наличие</span>
                                 <span class="detail-value" id="modal-is_available">—</span>
                             </li>
-
                         </ul>
-                        
+
                         <div class="availability" id="modal-availability">
                         </div>
                         

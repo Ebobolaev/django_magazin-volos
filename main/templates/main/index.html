@@ -12,23 +12,94 @@
 
     {% block glav_baner %}
         <!-- Главный баннер -->
-        <section class="hero-section">
-            <div class="container text-center">
-                <h1 class="hero-title fw-bold mb-4">Эксперты по наращиванию волос</h1>
-                <p class="lead fs-3 mb-4" style="max-width: 800px; margin: 0 auto;">Идеальная густота, длина и объем всего за несколько часов</p>
-                <p class="fs-5 mb-5">Натуральные волосы премиум-качества от ведущих мировых поставщиков</p>
+        <section class="hero-section position-relative overflow-hidden">
+            <!-- Видео-фон -->
+            <video autoplay muted loop playsinline class="position-absolute w-100 h-100" style="object-fit: cover; z-index: -1;">
+                <source src="{{ MEDIA_URL }}images/видео-волос.mp4 type="video/mp4">
+                <!-- Можно добавить дополнительные источники для поддержки разных форматов -->
+                <!-- <source src="ваше-видео.webm" type="video/webm"> -->
+                Ваш браузер не поддерживает видео.
+            </video>
+
+            <!-- Затемнение фона для лучшей читаемости текста -->
+            <div class="position-absolute w-100 h-100" style="background: rgba(0,0,0,0.4); z-index: 0;"></div>
+
+            <div class="container text-center position-relative" style="z-index: 1;">
+                <h1 class="hero-title fw-bold mb-4 text-white">Эксперты по наращиванию волос</h1>
+                <p class="lead fs-3 mb-4 text-white" style="max-width: 800px; margin: 0 auto;">Идеальная густота, длина и объем всего за несколько часов</p>
+                <p class="fs-5 mb-5 text-white">Натуральные волосы премиум-качества от ведущих мировых поставщиков</p>
                 <a href="#consultation" class="btn btn-primary btn-lg px-5 py-3 fw-bold">ЗАПИСАТЬСЯ НА КОНСУЛЬТАЦИЮ <i class="fas fa-arrow-right ms-2"></i></a>
             </div>
         </section>
 
         <!-- О нас -->
-        <section class="about-section">
+        <section class="about-section py-5">
             <div class="container">
                 <div class="row align-items-center">
+                    <!-- Карусель слева -->
                     <div class="col-lg-6 mb-4 mb-lg-0">
-                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                            alt="Салон Galeo Hair" class="img-fluid about-image">
+                        {% if carousel_images %}
+                        <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                            <!-- Индикаторы -->
+                            <div class="carousel-indicators">
+                                {% for image in carousel_images %}
+                                    <button type="button" data-bs-target="#aboutCarousel" 
+                                            data-bs-slide-to="{{ forloop.counter0 }}" 
+                                            class="{% if forloop.first %}active{% endif %}" 
+                                            aria-label="Слайд {{ forloop.counter }}"></button>
+                                {% endfor %}
+                            </div>
+                            
+                            <!-- Контент карусели -->
+                            <div class="carousel-inner rounded-3 overflow-hidden">
+                                {% for image in carousel_images %}
+                                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                        {% if image.image %}
+                                            <img src="{{ image.image.url }}" 
+                                                class="d-block w-100 about-carousel-img" 
+                                                alt="Салон Galeo Hair">
+                                        {% else %}
+                                            <!-- Заглушка, если изображение отсутствует -->
+                                            <div class="d-block w-100 about-carousel-img bg-light d-flex align-items-center justify-content-center">
+                                                <p class="text-muted">Изображение отсутствует</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            
+                            <!-- Кнопки навигации -->
+                            <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Предыдущий</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Следующий</span>
+                            </button>
+                        </div>
+                        {% else %}
+                        <!-- Если нет изображений в карусели, показываем статичные -->
+                        <div id="aboutCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            </div>
+                            
+                            
+                            <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Предыдущий</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Следующий</span>
+                            </button>
+                        </div>
+                        {% endif %}
                     </div>
+                    
+                    <!-- Текст справа -->
                     <div class="col-lg-6">
                         <h2 class="mb-4">Салон наращивания волос "Galeo"</h2>
                         <p class="lead mb-4">Мы создаем идеальные образы с 2018 года. Более 1000 довольных клиентов доверили нам свою красоту.</p>
@@ -39,7 +110,6 @@
                 </div>
             </div>
         </section>
-
         <!-- Методы наращивания -->
         <section class="py-5">
             <div class="container">

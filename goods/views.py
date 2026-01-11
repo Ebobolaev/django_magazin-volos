@@ -41,12 +41,15 @@ def catalog(request, category_slug=None):
         
         product_ids = [product.id for product in filtered_goods]
         goods = goods.filter(id__in=product_ids)
+    
+    
 
     paginator = Paginator(goods, 6)
 
     page = request.GET.get('page', 1)
     
     current_page = paginator.page(int(page))
+
 
     context = {
         'goods': current_page,
